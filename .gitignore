@@ -1,0 +1,48 @@
+# --- Python virtual environment ---
+.venv/
+venv/
+env/
+
+# --- Python bytecode & caches ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Model weights (too large for git; rebuild with ct2-transformers-converter, see README) ---
+naijavox-ct2/
+models/
+*.bin
+*.safetensors
+
+# --- Secrets & local config (API keys, Flask secret key) ---
+.env
+.env.*
+!.env.example
+instance/
+
+# --- Local database (user accounts) ---
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Scratch audio recordings & generated speech ---
+# Evaluation clips meant for submission go in eval/clips/ (tracked).
+/*.m4a
+/*.wav
+/*.mp3
+output_audio/
+
+# --- Logs & transcripts generated at runtime ---
+*.log
+transcripts/
+
+# --- Editor / OS files ---
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
