@@ -1,0 +1,69 @@
+NaijaTranslator transcript
+Saved: 12/4/2026, 10:44:25 PM
+Source: Yoruba / English / Nigerian Pidgin (mixed)    Target: English
+LLM: gpt-4o
+
+[1] 10:38:53 PM  (Design B)
+SOURCE (recognized): Mo ti sọ̀mí ìtàṣàmé tìyẹn ṣùgbọ̀n Lectural II grade ẹ̀.
+SOURCE (repaired):   Mo ti sọ mí ìtàṣà mé ti yẹn ṣùgbọ́n lecturer II grade ẹ̀.
+ENGLISH:             I have mentioned it several times, but it's a Lecturer II grade.
+
+[2] 10:39:32 PM  (Design B)
+SOURCE (recognized): Ẹjọ́ ẹbá mi pe Túndé.
+SOURCE (repaired):   Ẹ jọ́ ẹ bá mi pe Tunde.
+ENGLISH:             Please help me call Tunde.
+
+[3] 10:39:40 PM  (Design B)
+SOURCE (recognized): Kí ẹ sọ fún pé mítìn wa ti rí múf sí Fúraìdé?
+SOURCE (repaired):   Kí ẹ sọ fún pé mítìn wa ti rì mọ́ sí Fúráìdé?
+ENGLISH:             Please tell him that our meeting has been moved to Friday.
+
+[4] 10:40:03 PM  (Design B)
+SOURCE (recognized): Mo ra fò tuntun ní sẹ́wọ́n ti fáìfìtàọ́zùn ẹ̀rà, ṣùgbọ̀n bá trì ẹ̀ kò dára.
+SOURCE (repaired):   Mo ra fò tuntun ní sẹ́wọ́n ti fáìfìtàọ́zùn ẹ̀rà, ṣùgbọ̀n batiri ẹ̀ kò dára.
+ENGLISH:             I bought a new phone at the five thousand naira level, but its battery is not good.
+
+[5] 10:40:36 PM  (Design B)
+SOURCE (recognized): Trafik pọ̀ gan lónìí so I go reach office late.
+SOURCE (repaired):   Trafik pọ̀ gan lónìí so I go reach office late.
+ENGLISH:             The traffic is really heavy today, so I will reach the office late.
+
+[6] 10:40:58 PM  (Design B)
+SOURCE (recognized): Ọkọ̀ mi ti tráàvù lọ Àbújá fún Wáńwìkì.
+SOURCE (repaired):   Ọkọ̀ mi ti travel lọ Àbújá fún one week.
+ENGLISH:             My husband has traveled to Abuja for one week.
+
+[7] 10:41:20 PM  (Design B)
+SOURCE (recognized): Ọkọ̀ mi bà jẹ lójú ọ̀nà, mo nílá ti kọ́l mẹ́káníkì.
+SOURCE (repaired):   Ọkọ̀ mi bàjẹ́ lójú ọ̀nà, mo ní láti kọ́l mẹ́káníkì.
+ENGLISH:             My car broke down on the road, I had to call the mechanic.
+
+[8] 10:41:54 PM  (Design B)
+SOURCE (recognized): Àbẹ́gú tí dìra pọ̀, kí ló dé tí gbogbo yìn paríwo.
+SOURCE (repaired):   Àbẹ́gì tí dìra pọ̀, kí ló dé tí gbogbo yín paríwo.
+ENGLISH:             Please, calm down, why are all of you shouting?
+
+[9] 10:42:25 PM  (Design B)
+SOURCE (recognized): Ìgbà wo ni ẹ máa dé láti ọjà?
+SOURCE (repaired):   Ìgbà wo ni ẹ máa dé láti ọjà?
+ENGLISH:             When will you return from the market?
+
+[10] 10:42:40 PM  (Design B)
+SOURCE (recognized): Igba Náírà ni mo fi ra àkàrà yìí.
+SOURCE (repaired):   Ìgbẹ̀ta Náírà ni mo fi ra àkàrà yìí.
+ENGLISH:             I bought this akara for three hundred Naira.
+
+[11] 10:43:02 PM  (Design B)
+SOURCE (recognized): Ogun ò dára fún ìlú wa.
+SOURCE (repaired):   Ògùn ò dára fún ìlú wa.
+ENGLISH:             Medicine is not good for our town.
+
+[12] 10:43:16 PM  (Design B)
+SOURCE (recognized): Ògùn yìí máa ṣiṣẹ́ fún ibà.
+SOURCE (repaired):   Ògùn yìí máa ṣiṣẹ́ fún ìbà.
+ENGLISH:             This medicine will work for fever.
+
+[13] 10:43:42 PM  (Design B)
+SOURCE (recognized): Dẹ̀mi tí dán shift, ẹjẹ́ka wé ti tíò ní ẹgbẹ̀rún.
+SOURCE (repaired):   Dẹ̀mi tí dán síftì, ẹ jẹ́ ká wé títí ò ní ẹgbẹ̀rún.
+ENGLISH:             Demi has finished the shift, let's wait until it reaches a thousand.

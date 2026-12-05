@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NaijaTranslator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>NaijaTranslator</h1>
+      <p class="muted">Speak Yoruba, English and Pidgin, mixed however you like. Hear it in English.</p>
+    </div>
+    <form method="post" action="{{ url_for('logout') }}">
+      <span class="muted">{{ user }}</span>
+      <button type="submit" class="link">Sign out</button>
+    </form>
+  </header>
+
+  <section class="controls">
+    <label>Source language
+      <select disabled><option>Yoruba / English / Pidgin (mixed)</option></select>
+    </label>
+    <label>Target language
+      <select disabled><option>English</option></select>
+    </label>
+    <label>Pipeline
+      <select id="design">
+        <option value="B" selected>Design B: repair, then translate</option>
+        <option value="A">Design A: translate directly</option>
+      </select>
+    </label>
+    <div class="buttons">
+      <button id="start" class="primary">Start</button>
+      <button id="stop" disabled>Stop</button>
+      <button id="save" disabled>Save Transcript</button>
+      <button id="timings" disabled title="Per-segment timings for evaluation">Timings (CSV)</button>
+    </div>
+  </section>
+
+  <div id="status" class="status idle">Press Start and allow microphone access.</div>
+  <p class="tip">Tip: use headphones. While a translation is playing, the microphone pauses so it does not hear itself.</p>
+
+  <main id="transcript" class="transcript" aria-live="polite"></main>
+
+  <script>window.LLM_MODEL = {{ llm_model|tojson }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

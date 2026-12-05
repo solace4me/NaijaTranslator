@@ -1,7 +1,7 @@
-"""Translation stage for NaijaTranslator.
+"""Repair + translation stage for NaijaTranslator.
 
 Design A: transcript -> English translation (one LLM call)
-Design B: transcript -> repair (fix misheard Yoruba, restore tone marks)
+Design B: transcript -> repair (fix misheard words, restore Yoruba tone marks)
           -> English translation (two LLM calls)
 
 Uses the OpenAI Python SDK. Any OpenAI-compatible provider works by setting
@@ -15,7 +15,7 @@ from openai import OpenAI
 
 load_dotenv()
 
-MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
+MODEL = os.getenv("LLM_MODEL", "gpt-4o")
 client = OpenAI(
     api_key=os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY"),
     base_url=os.getenv("LLM_BASE_URL") or None,
@@ -25,28 +25,48 @@ CONTEXT = (
     "The speaker is Nigerian and mixes Yoruba, English and Nigerian Pidgin, "
     "often within one sentence. The transcript comes from a speech "
     "recognition model and may contain misheard words or missing Yoruba "
-    "tone marks."
+    "tone marks. If earlier sentences of the conversation are provided, use "
+    "them only to understand the current transcript; never output them."
 )
 
 TRANSLATE_PROMPT = (
     CONTEXT + "\n\n"
     "Translate the transcript into natural, fluent English. "
     "Preserve names, numbers, negation and the speaker's intent. "
-    "If a phrase is genuinely ambiguous, keep the ambiguity rather than "
-    "guessing. Output only the English translation, nothing else."
+    "If part of the transcript does not make sense, translate what you can "
+    "and mark the unclear part as [unclear: original words] instead of guessing. "
+    "Output only the English translation, nothing else."
 )
 
+# NOTE: the examples below are deliberately NOT taken from the evaluation
+# clips, so that Design B is not given the answers to its own test.
 REPAIR_PROMPT = (
     CONTEXT + "\n\n"
-    "Repair the transcript WITHOUT translating it:\n"
-    "- Fix words that were clearly misheard, using the sentence context.\n"
-    "- Add correct Yoruba tone marks and subdots (e.g. ọkọ, ṣé, gbádùn).\n"
-    "- Keep English and Pidgin words exactly as spoken (do not convert "
-    "Pidgin into standard English).\n"
-    "- Do not add, remove or reorder meaning. Keep names and numbers.\n"
-    "- If you are unsure about a word, leave it as it is.\n"
+    "Repair the transcript WITHOUT translating it. Common recognition errors:\n"
+    "- English words spoken with Yoruba pronunciation and written as Yoruba "
+    "(e.g. 'tísà' is likely 'teacher', 'sítọ̀ọ̀' is likely 'store').\n"
+    "- Wrong word boundaries: Yoruba words split or run together.\n"
+    "- A dropped or changed final sound that changes the meaning; use the "
+    "rest of the sentence to decide which word fits.\n"
+    "Rules:\n"
+    "- Fix a word only if the sentence then makes clearly more sense.\n"
+    "- Add correct tone marks and subdots to Yoruba words only.\n"
+    "- Never change English or Nigerian Pidgin words or their spelling "
+    "(keep e.g. 'wetin', 'dey', 'go').\n"
+    "- Keep names and numbers. Do not add or remove meaning.\n"
     "Output only the repaired transcript, nothing else."
 )
+
+
+def _user_message(transcript, context):
+    if not context:
+        return transcript
+    earlier = "\n".join(f"- {c}" for c in context)
+    return (
+        "Earlier in the conversation (context only, do not output):\n"
+        f"{earlier}\n\n"
+        f"Transcript:\n{transcript}"
+    )
 
 
 def _chat(system_prompt, text):
@@ -62,14 +82,14 @@ def _chat(system_prompt, text):
     return resp.choices[0].message.content.strip(), time.perf_counter() - t0
 
 
-def design_a(transcript):
+def design_a(transcript, context=None):
     """Translate the raw transcript directly."""
-    english, t = _chat(TRANSLATE_PROMPT, transcript)
-    return {"translation": english, "seconds": t}
+    english, t = _chat(TRANSLATE_PROMPT, _user_message(transcript, context))
+    return {"repaired": None, "translation": english, "seconds": t}
 
 
-def design_b(transcript):
+def design_b(transcript, context=None):
     """Repair the transcript first, then translate the repaired text."""
-    repaired, t1 = _chat(REPAIR_PROMPT, transcript)
-    english, t2 = _chat(TRANSLATE_PROMPT, repaired)
+    repaired, t1 = _chat(REPAIR_PROMPT, _user_message(transcript, context))
+    english, t2 = _chat(TRANSLATE_PROMPT, _user_message(repaired, context))
     return {"repaired": repaired, "translation": english, "seconds": t1 + t2}
